@@ -78,5 +78,4 @@ jobs:
           files: |
             ASF-linux-x64-${{ steps.get_release.outputs.tag }}.7z
             ASF-win-x64-${{ steps.get_release.outputs.tag }}.7z
-        env:
-          GITHUB_TOKEN: ${{ vars.PAT_TOKEN }}
+          token: ${{ vars.PAT_TOKEN }}
