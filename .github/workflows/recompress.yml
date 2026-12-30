@@ -21,9 +21,13 @@ jobs:
 
       - name: Get latest stable ASF release info
         id: get_release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           # Fetch all releases, then filter out prereleases, take the first (most recent stable)
-          rel=$(curl -s https://api.github.com/repos/JustArchiNET/ArchiSteamFarm/releases \
+          rel=$(curl -sS \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            https://api.github.com/repos/JustArchiNET/ArchiSteamFarm/releases \
             | jq 'map(select(.prerelease == false)) | .[0]')
 
           tag=$(echo "$rel" | jq -r .tag_name)
